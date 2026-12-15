@@ -26,7 +26,7 @@
       "type": "api_round",
       "tokens_in": 1319,
       "tokens_out": 80,
-      "latency_ms": 0.0
+      "latency_ms": 0.2
     },
     {
       "type": "verdict",

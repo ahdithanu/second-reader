@@ -12,6 +12,39 @@
 
 [tools OFF] precision 100.0%, review load 46.7%, escalated 0. [tools ON] precision 100.0%, review load 30.7%, escalated 1. [ON + verifier] precision 100.0%, review load 33.3%, escalated 9.
 
+## Layer 0: annotator aggregates ($0, deterministic)
+
+| Annotator | Items | Side ratio | Dup ratio | Flag |
+|---|---|---|---|---|
+| ann_00 | 12 | 0.58 | 0.17 | — |
+| ann_01 | 8 | 0.50 | 0.38 | — |
+| ann_02 | 9 | 0.56 | 0.22 | — |
+| ann_03 | 10 | 0.90 | 0.30 | — |
+| ann_04 | 9 | 1.00 | 0.33 | constant_side |
+| ann_05 | 11 | 0.55 | 0.18 | — |
+| ann_06 | 10 | 0.50 | 0.20 | — |
+| ann_07 | 10 | 0.60 | 0.30 | — |
+| ann_08 | 10 | 0.50 | 0.50 | justification_reuse |
+| ann_09 | 11 | 0.73 | 0.18 | — |
+| ann_10 | 11 | 0.55 | 0.18 | — |
+| ann_11 | 9 | 1.00 | 0.44 | constant_side |
+| ann_12 | 10 | 0.70 | 0.30 | — |
+| ann_13 | 11 | 0.73 | 1.00 | justification_reuse |
+| ann_14 | 9 | 0.67 | 1.00 | justification_reuse |
+
+| Arm | Recall | Catch | Precision | Review load | Cost / 1k |
+|---|---|---|---|---|---|
+| tools OFF alone | 27.3% | 27.3% | 100.0% | 46.7% | $0.00 |
+| tools OFF + aggregates | 87.9% | 87.9% | 87.9% | 29.3% | $0.00 |
+
+Recall moved (tools OFF + aggregates): BOILERPLATE 0.0%→100.0%, POSITION_BIAS 0.0%→100.0%, SELF_CONTRADICTION 28.6%→42.9%.
+
+| tools ON alone | 75.8% | 75.8% | 100.0% | 30.7% | $0.00 |
+| tools ON + aggregates | 87.9% | 87.9% | 87.9% | 22.0% | $0.00 |
+
+Recall moved (tools ON + aggregates): BOILERPLATE 90.0%→100.0%, POSITION_BIAS 77.8%→100.0%, SELF_CONTRADICTION 28.6%→42.9%.
+
+
 ## Tool-use metrics
 
 ```json

@@ -166,6 +166,19 @@ Note it *escalated* rather than rejected — the behavioral signature behind
 finding 2 above, visible in a single trace. Every one of the 900 graded runs
 has a stored trace; the trace is a deliverable, not a debug artifact.
 
+## Production readiness
+
+A cross-project production-readiness pass ([`evals/EVAL_REPORT.md`](evals/EVAL_REPORT.md),
+branch `evals/prod-readiness`) ran everything this repo can run without an API
+key: **5 of 5 runnable acceptance criteria pass** — 47 tests green, the mock
+pipeline completes all three arms end-to-end (900 graded runs) and is
+byte-identical across double runs, mock output stays quarantined and
+self-labeled, and the $0 aggregates layer catches all 4 planted defective
+annotators (with one disclosed false positive). The live-arm quality numbers
+above are from the committed claude-sonnet-4-5 run and were **not re-measured**
+in that pass; reproducing them with a key is the one blocked criterion and the
+first go-live requirement.
+
 ## Architecture
 
 ```mermaid
