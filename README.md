@@ -2,6 +2,10 @@
 
 **Results at a glance:** [interactive readout](https://ahdithanu.github.io/second-reader/) · full tables in [results/metrics.md](results/metrics.md)
 
+![Interactive readout of Second Reader results](docs/images/readout.png)
+
+*The interactive readout of the live run. Agent recall (auto-flags only) is 71.2%; the catch rate including escalations to a human is 84.8%. The 15 annotators are synthetic.*
+
 Every large-scale human data operation has the same quiet problem: the people
 producing your training data are themselves a noisy process, and the QA layer
 that watches them is usually a spreadsheet and a spot-check. second-reader is
